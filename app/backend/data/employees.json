@@ -1,0 +1,8 @@
+[
+  {"employee_id": "E1001", "name": "Asha Verma",   "grade": "G3", "cost_centre": "CC-ENG-101", "manager": "Vikram Rao",   "home_city": "Bengaluru"},
+  {"employee_id": "E1002", "name": "Rohan Mehta",  "grade": "G2", "cost_centre": "CC-SAL-210", "manager": "Sunita Das",   "home_city": "Mumbai"},
+  {"employee_id": "E1003", "name": "Priya Nair",   "grade": "G4", "cost_centre": "CC-FIN-305", "manager": "Anand Joshi",  "home_city": "Chennai"},
+  {"employee_id": "E1004", "name": "Karan Singh",  "grade": "G5", "cost_centre": "CC-ENG-102", "manager": "Meera Pillai", "home_city": "Delhi"},
+  {"employee_id": "E1005", "name": "Neha Iyer",    "grade": "G1", "cost_centre": "CC-HR-120",  "manager": "Sunita Das",   "home_city": "Pune"},
+  {"employee_id": "E1006", "name": "Imran Khan",   "grade": "G3", "cost_centre": "CC-OPS-150", "manager": "Anand Joshi",  "home_city": "Hyderabad"}
+]
