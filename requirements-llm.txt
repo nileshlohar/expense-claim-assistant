@@ -1,0 +1,5 @@
+# Optional extras for the local-LLM path (not needed for the default rule-based mode)
+transformers>=4.44
+accelerate>=0.33
+torch>=2.3
+sentence-transformers>=3.0   # optional dense retrieval in the hybrid policy search

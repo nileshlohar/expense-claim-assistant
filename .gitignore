@@ -1,0 +1,12 @@
+__pycache__/
+.DS_Store
+.env
+.idea/
+.playwright-mcp/
+.pytest_cache/
+.venv/
+.vscode/
+*.db
+*.db-journal
+*.pyc
+results/*.tmp
