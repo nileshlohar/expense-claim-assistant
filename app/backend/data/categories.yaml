@@ -1,0 +1,77 @@
+# Machine-readable mirror of policy.md. policy_engine.py reads this; keep the two in sync.
+receipt_exempt_threshold_inr: 500       # §2.1 receipts required for amounts above this
+submission_window_days: 30              # §1.2
+pre_approval_required_over_inr: 25000   # §10.3
+
+approval_tiers:                         # §10.1-10.3 (by claim total, INR)
+  - {max: 5000,  name: "Line manager (auto-approve)",       section: "10.1"}
+  - {max: 25000, name: "Line manager approval",             section: "10.2"}
+  - {max: null,  name: "Line manager + Finance approval",   section: "10.3"}
+
+categories:
+  meals:
+    label: "Meals (while travelling)"
+    cap_per_item: 1500            # §3.2
+    cap_section: "3.2"
+    receipt_over: 500
+    receipt_section: "2.1"
+    doc_name: "Meal receipt"
+  taxi:
+    label: "Local transport (taxi/cab/auto)"
+    cap_per_item: 3000            # §4.2
+    cap_section: "4.2"
+    receipt_over: 500
+    receipt_section: "4.2"
+    doc_name: "Taxi/cab receipt"
+  air_travel:
+    label: "Air travel"
+    cap_per_item: 15000           # §4.1
+    cap_section: "4.1"
+    receipt_over: 0
+    receipt_section: "2.3"
+    doc_name: "E-ticket / boarding pass"
+  rail_bus:
+    label: "Train / bus / metro"
+    cap_per_item: 5000            # §4.4
+    cap_section: "4.4"
+    receipt_over: 500
+    receipt_section: "4.4"
+    doc_name: "Train/bus ticket or receipt"
+  lodging:
+    label: "Lodging"
+    cap_per_night: {default: 6000, G4: 9000, G5: 9000}   # §5.1
+    cap_section: "5.1"
+    receipt_over: 0
+    receipt_section: "2.2"
+    doc_name: "Itemised hotel invoice (with GST)"
+    requires: [nights]
+  client_entertainment:
+    label: "Client entertainment"
+    cap_per_attendee: 2500        # §6.1
+    cap_section: "6.1"
+    receipt_over: 0
+    receipt_section: "6.3"
+    doc_name: "Receipt"
+    requires: [attendees, business_purpose]
+  office_supplies:
+    label: "Office supplies / equipment"
+    cap_per_item: 5000            # §7.1
+    cap_section: "7.1"
+    receipt_over: 500
+    receipt_section: "7.2"
+    doc_name: "Purchase receipt"
+  internet_phone:
+    label: "Internet / phone"
+    cap_per_item: 1000            # §8.1
+    cap_section: "8.1"
+    receipt_over: 0
+    receipt_section: "8.2"
+    doc_name: "Copy of the bill"
+  training:
+    label: "Training / certification"
+    cap_per_item: null
+    cap_section: "9.1"
+    receipt_over: 0
+    receipt_section: "9.2"
+    doc_name: "Course receipt"
+    requires: [pre_approval_id]   # §9.1
