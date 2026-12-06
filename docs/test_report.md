@@ -1,16 +1,17 @@
 # Test report
 
-Run: `pytest` (Python 3.11.17, `CLAIMBOT_TODAY=2026-12-05`, `LLM_BACKEND=none`) -> **148 passed**.
+Run: `pytest` (Python 3.11.17, `CLAIMBOT_TODAY=2026-12-05`, `LLM_BACKEND=none`) -> **156 passed**.
 Re-generate the scenario evidence with `python scripts/run_transcripts.py` and the metrics with `python scripts/eval.py`.
 
 | File | Module | Tests | Covers |
 |---|---|---|---|
-| `tests/test_nlu.py` | M1 | 40 | amount/date/count parsing, slot extraction, intent rules, LLM fallback with a stub model, invalid-JSON handling, LLM guard-rails (no control-intent override, no flip of an expense into a correction, invented slots dropped) |
+| `tests/test_llm_client.py` | M1 | 8 | hosted Groq client with HTTP mocked: no key, request shape, 429/404/bad payload, network error, thinking-block stripping, backend selection |
+| `tests/test_nlu.py` | M1 | 64 | amount/date/count parsing, slot extraction, intent rules, LLM fallback with a stub model, invalid-JSON handling, LLM guard-rails (no control-intent override, no flip of an expense into a correction, invented slots dropped) |
 | `tests/test_dialogue.py` | M2 | 27 | slot order, context carry-over, corrections, multi-item, retries and hand-off, persistence, long-term memory, category handling (train/bus, ambiguous "travel", unknown category), attaching documents to the right item in multi-item drafts |
 | `tests/test_policy_engine.py` | M3 | 18 | caps, receipt thresholds, grade-dependent lodging cap, expiry, alcohol, FX, duplicates, approval tiers |
-| `tests/test_rag.py` | M3 | 4 | stable citations, stemming, expected clause in top-3, off-topic query returns nothing |
+| `tests/test_rag.py` | M3 | 12 | stable citations, stemming, expected clause in top-3, off-topic query returns nothing |
 | `tests/test_api.py` | M4 | 8 | health, multi-turn session over HTTP, citations, validation errors |
-| `tests/test_scenarios.py` | M4 | 17 | use cases UC1-UC7 and negative/edge cases |
+| `tests/test_scenarios.py` | M4 | 19 | use cases UC1-UC7 and negative/edge cases |
 
 ## Functional tests: expected vs actual (selected, end to end)
 
