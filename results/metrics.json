@@ -4,8 +4,8 @@
   "runs": 3,
   "deterministic_across_runs": true,
   "nlu": {
-    "n": 65,
-    "intent_acc_strict": 0.8,
+    "n": 66,
+    "intent_acc_strict": 0.803030303030303,
     "intent_acc_merged": 1.0,
     "slot_precision": 1.0,
     "slot_recall": 1.0,
@@ -303,10 +303,10 @@
     "avg_turns_uc": 5.142857142857143
   },
   "latency_ms": {
-    "nlu_parse_p50": 0.08020800305530429,
-    "nlu_parse_p95": 0.17800001660361886,
-    "turn_p50": 0.14,
-    "turn_p95": 0.31,
-    "turn_max": 0.63
+    "nlu_parse_p50": 0.07850001566112041,
+    "nlu_parse_p95": 0.204833981115371,
+    "turn_p50": 0.13,
+    "turn_p95": 0.3,
+    "turn_max": 0.89
   }
 }

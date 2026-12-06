@@ -8,7 +8,7 @@ Pinned date 2026-12-05 | LLM backend: `none` | 3 repeated runs | identical acros
 
 | Metric | Target | Result |
 |---|---|---|
-| Intent accuracy, strict (65 utterances) | - (see note) | 80.0% |
+| Intent accuracy, strict (66 utterances) | - (see note) | 80.3% |
 | Intent accuracy, start_claim = provide_info | >= 90% | 100.0% |
 | Slot F1 (slot-consuming intents) | >= 85% | 100.0% (P 100.0%, R 100.0%) |
 | Policy-decision correctness (27 cases) | 100% | 27/27 |
@@ -16,8 +16,8 @@ Pinned date 2026-12-05 | LLM backend: `none` | 3 repeated runs | identical acros
 | Off-topic queries correctly returning no clause | all | 3/3 |
 | Scripted scenario task success (13 scenarios, 7 use cases + 6 negative) | >= 90% | 13/13 |
 | Avg turns to complete a use case | - | 5.1 |
-| Turn latency p50 / p95 / max (ms) | < 100 ms | 0.14 / 0.31 / 0.63 |
-| NLU parse latency p50 / p95 (ms) | - | 0.08 / 0.18 |
+| Turn latency p50 / p95 / max (ms) | < 100 ms | 0.13 / 0.30 / 0.89 |
+| NLU parse latency p50 / p95 (ms) | - | 0.08 / 0.20 |
 
 ## Slot F1 by key
 
