@@ -104,7 +104,7 @@ app/
   api/ ui/    main  validation  logging_utils  streamlit_app  + cli.py           (M4)
 tests/        test_nlu  test_dialogue  test_policy_engine  test_rag  test_api  test_scenarios  (+ data/nlu_labeled.jsonl)
 scripts/      scenarios.py  run_transcripts.py  eval.py  eval_llm.py
-docs/         architecture  use_cases  tech_decisions  test_report  contribution_matrix  ai_disclosure  report_outline  phase2_proposal  transcripts/
+docs/         architecture  use_cases  tech_decisions  test_report  contribution_matrix  report_outline  phase2_proposal  transcripts/
 results/      metrics.json  metrics.md
 ```
 
@@ -112,7 +112,7 @@ results/      metrics.json  metrics.md
 
 - [Architecture diagrams](docs/architecture.md) | [Use cases](docs/use_cases.md) | [Technology decisions](docs/tech_decisions.md)
 - [Test report](docs/test_report.md) | [Evaluation results](results/metrics.md) | [LLM vs rules](results/llm_vs_rules.md) | [Transcripts](docs/transcripts/index.md)
-- [Contribution matrix (to be completed by the team)](docs/contribution_matrix.md) | [AI-assistance disclosure](docs/ai_disclosure.md)
+- [Contribution matrix](docs/contribution_matrix.md)
 - UI screenshot: [docs/ui_screenshot.png](docs/ui_screenshot.png) (captured locally; the team still needs its own Prayogshala screenshots)
 - [Report outline](docs/report_outline.md) | [Phase II proposal](docs/phase2_proposal.md)
 

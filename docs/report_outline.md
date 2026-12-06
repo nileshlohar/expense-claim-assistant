@@ -8,5 +8,4 @@
 6. **Testing and evaluation** (1 mark): `docs/test_report.md` (>= 7 tests, >= 2 negative, expected vs actual) and `results/metrics.md` with the optimism caveat.
 7. **Individual contributions** (2 marks): `docs/contribution_matrix.md` filled in, commit evidence, video timestamps.
 8. **Prayogshala evidence**: screenshots of the app running on the lab machine (to be captured by the team).
-9. **AI-assistance disclosure**: `docs/ai_disclosure.md`.
-10. **Limitations and Phase II plan**: `docs/phase2_proposal.md`.
+9. **Limitations and Phase II plan**: `docs/phase2_proposal.md`.
