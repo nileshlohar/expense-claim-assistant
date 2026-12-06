@@ -17,7 +17,7 @@ python3.11 -m venv .venv && source .venv/bin/activate     # every new terminal: 
 pip install -r requirements.txt     # or: pip install -r requirements.lock  (exact versions used for the reported results)
 cp .env.example .env            # optional; defaults work as-is
 
-pytest                          # 148 tests, deterministic (date pinned by pytest.ini)
+pytest                          # 154 tests, deterministic (date pinned by pytest.ini)
 
 # 1) API + Streamlit UI (two terminals)
 python -m uvicorn app.api.main:app --port 8000
@@ -69,6 +69,23 @@ LLM_BACKEND=ollama python scripts/eval_llm.py         # -> results/llm_vs_rules.
 LLM_BACKEND=ollama python scripts/eval.py             # -> results/metrics_ollama.md
 LLM_BACKEND=ollama python scripts/run_transcripts.py  # -> docs/transcripts_ollama/
 ```
+
+## Public demo (Streamlit Community Cloud)
+
+The Streamlit app runs the whole bot in-process when no API is reachable, so it deploys on its own.
+
+1. share.streamlit.io -> *New app* -> repo `nileshlohar/expense-claim-assistant`, branch `main`, main file `app/ui/streamlit_app.py`, Python 3.11.
+2. *Advanced settings -> Secrets* (never commit these):
+   ```toml
+   LLM_BACKEND = "none"          # rules only (deterministic, recommended for recorded demos)
+   CLAIMBOT_DB = "/tmp/claimbot.db"
+   # optional hosted LLM fallback instead of the local Qwen model:
+   # LLM_BACKEND = "groq"
+   # GROQ_API_KEY = "..."
+   # GROQ_MODEL = "llama-3.1-8b-instant"   # check the model is still listed in the Groq console
+   ```
+3. Data is synthetic and the SQLite file is wiped on restart (claim IDs reset). With `groq`, user text is sent to Groq;
+   if the key is missing, rate-limited or the call fails, the bot silently uses the rules.
 
 ## Configuration (`.env.example`)
 

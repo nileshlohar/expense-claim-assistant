@@ -7,6 +7,7 @@ deterministic) without a GPU, a model download or an API key.
     LLM_BACKEND=none    -> NullClient (default)
     LLM_BACKEND=ollama  -> OllamaClient  (OLLAMA_URL, OLLAMA_MODEL=qwen2.5:1.5b-instruct)
     LLM_BACKEND=hf      -> HFTransformersClient (HF_MODEL_ID=Qwen/Qwen2.5-1.5B-Instruct)
+    LLM_BACKEND=groq    -> GroqClient (GROQ_API_KEY, GROQ_MODEL) - hosted, for the public demo only
 """
 from __future__ import annotations
 
@@ -76,6 +77,49 @@ class OllamaClient:
             self.last_latency_ms = (time.perf_counter() - t0) * 1000
 
 
+class GroqClient:
+    """Hosted OpenAI-compatible endpoint (Groq), used for the public Streamlit demo where Ollama cannot run.
+
+    Needs ``GROQ_API_KEY``; without it ``available`` is False and the rule-based path is used. Same guard-rails as
+    every backend: temperature 0, never raises, any error (timeout, 429 rate limit, bad payload) returns ``None``.
+    Note that user text leaves the machine - the demo only ever sees synthetic data.
+    """
+
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, timeout: Optional[float] = None,
+                 base_url: Optional[str] = None):
+        self.api_key = api_key or config.env("GROQ_API_KEY")
+        self.model = model or config.env("GROQ_MODEL", "llama-3.1-8b-instant")
+        self.base_url = (base_url or config.env("GROQ_BASE_URL", "https://api.groq.com/openai/v1")).rstrip("/")
+        self.timeout = float(timeout or config.env("LLM_TIMEOUT_S", "20"))
+        self.name = f"groq:{self.model}"
+        self.available = bool(self.api_key)
+        self.last_latency_ms = 0.0
+
+    def generate(self, system: str, user: str, max_tokens: int = 256) -> Optional[str]:
+        if not self.available:
+            return None
+        t0 = time.perf_counter()
+        try:
+            r = requests.post(
+                f"{self.base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {self.api_key}"},
+                json={
+                    "model": self.model,
+                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                    "temperature": 0,
+                    "max_tokens": max_tokens,
+                },
+                timeout=self.timeout,
+            )
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"]
+        except Exception as exc:  # network, 429, timeout, bad payload ... -> fall back to rules
+            log.warning("groq call failed (%s); falling back to rules", type(exc).__name__)
+            return None
+        finally:
+            self.last_latency_ms = (time.perf_counter() - t0) * 1000
+
+
 class HFTransformersClient:  # pragma: no cover - requires optional heavy dependencies / model download
     """In-process Hugging Face model, as in the course hands-on (Qwen2.5-Instruct chat template, greedy decoding)."""
 
@@ -119,6 +163,8 @@ def get_llm_client(backend: Optional[str] = None) -> LLMClient:
         return OllamaClient()
     if backend == "hf":
         return HFTransformersClient()
+    if backend == "groq":
+        return GroqClient()
     return NullClient()
 
 
