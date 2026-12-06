@@ -1,4 +1,4 @@
-# Video recording script (Microsoft Stream, 12-20 min)
+# Video recording script (Microsoft Stream, 12-20 min, recorded as four clips and merged)
 
 Live app used for the demo: https://expense-claim-assistant.streamlit.app/
 Repo: https://github.com/nileshlohar/expense-claim-assistant (tag `assignment-1`)
@@ -7,8 +7,8 @@ Repo: https://github.com/nileshlohar/expense-claim-assistant (tag `assignment-1`
 
 | Requirement (assignment PDF, "Individual technical contribution and Microsoft Stream video") | Where this script covers it |
 |---|---|
-| 12-20 minute screen-and-voice recording, not slides only | Section 2: target 17 min; every segment is a live screen |
-| All four members individually identified, equal share of the demo | Intro (each says name + reg. no.), four equal segments |
+| 12-20 minute screen-and-voice recording, not slides only | Section 2: target 16-17 min in the merged file; every clip is a live screen |
+| All four members individually identified, equal share of the demo | Each clip opens with name + reg. no. (and an on-screen caption); four equal clips |
 | Each member identifies their own files / functions / classes / APIs | Each segment: "Code to show" |
 | Each member explains one design decision | Each segment: "Design decision" |
 | Each member runs their own component or a test | Each segment: "Run" (a `pytest` command + live chat) |
@@ -23,53 +23,67 @@ Repo: https://github.com/nileshlohar/expense-claim-assistant (tag `assignment-1`
 files/functions. Spend about one third of each segment on code (editor or GitHub), one third on the live app, one third on the test run
 plus design decision and challenge.
 
-## 2. Timing
+## 2. How we record: four clips, one merged video
 
-Assignment example: a 16-minute video with 2 minutes shared intro/wrap-up gives each student about 3.5 minutes.
+Each member records their own clip on their own machine; Nilesh joins the clips, in the order below, into **one** video and uploads it to
+Stream. The assignment asks for one 12-20 minute recording in which every member is identified, presents and runs their own work. It does
+not say the four have to be on one call, but it also does not mention merging, so keep the evidence honest:
 
-| Time | Who | What |
-|---|---|---|
-| 0:00-2:00 | All four, Nilesh leads | Intro: names + reg. numbers, problem, objectives, architecture diagram |
-| 2:00-5:30 | Naveen (M4) | Startup, repo structure, API/UI, UC1 |
-| 5:30-9:00 | Nilesh (M1) | NLU, UC2 (missing info, context carry-over), LLM fallback |
-| 9:00-12:30 | JK (M2) | Dialogue manager, UC3 (user correction), error handling |
-| 12:30-16:00 | Amey (M3) | Policy engine, RAG, tools, UC4 (missing docs), UC5 (policy Q&A) |
-| 16:00-17:00 | All four | Full test run, one limitation each, Phase II in one sentence |
+- every clip is a real, continuous screen-and-voice recording of that member running their own code (no pre-recorded outputs, no voice-over by someone else);
+- only trim dead air at the start and end of a clip; do not cut inside a demo;
+- each clip shows the member's own GitHub PR and their own terminal on their own machine;
+- the report says in one line that the video was recorded in four parts and joined, with no content edits;
+- if you want certainty, ask the course faculty or TA once before recording whether a joined recording is accepted.
 
-**Minimum per person: 3:00. Target: 3:30. Maximum: 4:00.** With four segments of 3:00 plus 2:00 intro and 1:00 wrap-up the video is 15:00,
-comfortably above the 12:00 floor; with four segments of 4:00 it is 19:00, under the 20:00 ceiling. Rehearse with a timer. Each person must
-speak on their own part in their own voice; nobody reads another member's segment.
+### Order and timing of the merged video
 
-## 3. Setup before recording (everyone)
+| Order | Clip file | Who | Length |
+|---|---|---|---|
+| 1 | `01_overview_nilesh.mp4` | Nilesh: shared intro (problem, objectives, architecture) | about 1:15 |
+| 2 | `02_interface_naveen.mp4` | Naveen (M4): startup, repo structure, UC1, full test run | 3:15-4:15 |
+| 3 | `03_nlu_nilesh.mp4` | Nilesh (M1): NLU, UC2, LLM fallback | 3:15-4:15 |
+| 4 | `04_dialogue_jk.mp4` | JK (M2): dialogue, UC3, error handling | 3:15-4:15 |
+| 5 | `05_backend_amey.mp4` | Amey (M3): policy, RAG, UC4, UC5 | 3:15-4:15 |
+| 6 | `06_closing_nilesh.mp4` | Nilesh: Phase II in one sentence, thanks | about 0:30 |
 
-- One clone of the repo at tag `assignment-1` (the video must match the submitted tag): `git checkout assignment-1`.
-- Terminal with the venv active (`source .venv/bin/activate`); font size large enough to read when recorded.
-- Browser tabs open in this order: live app, GitHub repo, GitHub PRs page, `docs/architecture.md` on GitHub.
-- In the live app, sidebar: choose **E1001 - Asha Verma (G3)**. Click **New conversation** before each use case.
-- Open the live app a few minutes early (Streamlit puts idle apps to sleep) and send one test message.
-- Dates in the prompts ("yesterday", "3-5 Dec", "1 Dec") assume recording within a few days of 6 Dec 2026 (30-day window). If you record later, change the fixed dates.
-- Recording: a Teams meeting with recording on works (the recording lands in Stream); each member shares their own screen for their segment. Any screen recorder is fine as long as the final file is uploaded to Stream.
-- Do a full dry run first. Keep the unedited best take.
+**Each member's own clip: minimum 3:15, target 3:45, maximum 4:15** (this includes a 10-second opening and a 15-second closing; at least
+3:00 must be their own code, live demo, test run, design decision and challenge). The assignment's example is about 3.5 minutes per student.
+Totals: 14:45 if everyone hits the minimum, about 16:45 at the target, 18:45 at the maximum, inside the 12-20 minute window with margin.
+Check the length of the merged file before uploading. Nilesh's overview and closing are shared-intro time, not a bigger share of the
+technical demonstration; the four technical clips are equal.
 
-Sidebar to point at while chatting: **Stage**, **Intent**, **Awaiting** (the pending slot), the items table, **Reimbursable (INR)**, **Cited** clauses,
-latency and mode. Each person ties the part of the sidebar to their own layer.
+## 3. Setup before recording (every member, on their own machine)
+
+- Clone the repo and check out the submitted tag: `git checkout assignment-1` (the video must match the tag).
+- Terminal with the venv active (`source .venv/bin/activate`); large font.
+- Browser tabs: live app, your own PR on GitHub, the repo file view.
+- In the live app sidebar choose **E1001 - Asha Verma (G3)**; click **New conversation** before each use case. Open the app a few minutes early (idle apps sleep).
+- **Same technical settings for all clips** so the merge looks consistent: screen resolution 1920x1080 (or the same scaled size), 30 fps, mp4 (H.264 + AAC), a quiet room, an external or headset mic if possible, no notifications, same browser zoom (about 125%).
+- Record with any screen recorder (QuickTime on Mac, Win+G or Clipchamp on Windows, Teams recording of a one-person meeting). Capture system-visible window titles; do not record other tabs, chats or email.
+- The prompts' dates ("yesterday", "3-5 Dec", "1 Dec") work within the 30-day window; if you record later than a few days after 6 Dec 2026, adjust the fixed dates.
+- Name the file exactly as in the table and send it to Nilesh through OneDrive/Teams (do not commit videos to the repository).
+- Do a dry run, then record. Each clip is one continuous take: if you slip, say so and restart the clip.
+
+Sidebar to point at while chatting: **Stage**, **Intent**, **Awaiting** (the pending slot), the items table, **Reimbursable (INR)**, **Cited**
+clauses, latency and mode. Tie the part of the sidebar to your own layer.
 
 ## 4. Segments
 
-Every segment ends with the four mandatory statements: (1) my GitHub contribution, (2) one design decision, (3) I run my test,
-(4) one technical challenge and how I resolved it.
+Every clip has the same frame:
 
-### 4.1 Intro, 0:00-2:00 (all four, Nilesh leads)
+- **Opening (first 10 seconds, camera or caption optional):** "I am <name>, registration <no.>, and I own <layer>." Add an on-screen caption with the same text for the first 5 seconds (editor title card or a text slide), so each member is identified even if the audio is poor.
+- **Body:** the four mandatory statements: (1) my GitHub contribution (my PR and files), (2) one design decision, (3) I run my test, (4) one technical challenge and how I resolved it.
+- **Closing (last 15 seconds):** one current limitation of your layer, in your own words.
 
-1. 0:00-0:40: each says one sentence: "I am <name>, registration <no.>, I own <layer>."
-   - Nilesh Lohar, 2025AA05156, NLU
-   - Jayakrishnan J., 2025AA05072, dialogue management
-   - S Naveen Kumar, 2025AA05014, interface, QA and evaluation
-   - Amey Mudras, 2025AA05442, backend: policy, retrieval, tools, storage
-2. 0:40-1:30 (Nilesh): ClaimBot is a conversational expense-claim assistant for employees. It collects claim details, applies a sample expense policy, and flags missing documentation (Appendix A, project 21). Data is synthetic. Objectives: intent accuracy, slot F1, policy correctness, task success, citation hit rate (`results/metrics.md`).
-3. 1:30-2:00 (Nilesh): show `docs/architecture.md` on GitHub, the per-turn flow: preprocess, intent and slots (rules first, LLM only when unsure), dialogue manager, tools (policy engine, retrieval, claims store), reply. "Each of us now shows our own layer."
+Clips are self-contained: do not refer to "the previous speaker" or "the next speaker".
 
-### 4.2 Naveen (M4): interface, QA, evaluation. 2:00-5:30
+### 4.1 Clip 1: shared overview (Nilesh), about 1:15
+
+1. (0:00-0:10) Opening line: "I am Nilesh Lohar, registration 2025AA05156. This video was recorded in four parts, one per team member; each part is a live run of that member's own layer. The team: Jayakrishnan J., 2025AA05072, dialogue; S Naveen Kumar, 2025AA05014, interface and QA; Amey Mudras, 2025AA05442, backend; and I own the NLU."
+2. (0:10-0:50) ClaimBot is a conversational expense-claim assistant for employees. It collects claim details, applies a sample expense policy, and flags missing documentation (Appendix A, project 21). Data is synthetic. Objectives: intent accuracy, slot F1, policy correctness, task success, citation hit rate (`results/metrics.md`).
+3. (0:50-1:15) Show `docs/architecture.md` on GitHub, the per-turn flow: preprocess, intent and slots (rules first, LLM only when unsure), dialogue manager, tools (policy engine, retrieval, claims store), reply. "The next four parts show each layer, in this order: interface, NLU, dialogue, backend."
+
+### 4.2 Clip 2: Naveen (M4), interface, QA, evaluation, 3:15-4:15
 
 **Screen plan**
 1. (0:00-0:40) Startup, local terminal: `python -m uvicorn app.api.main:app --port 8000`, then in a second terminal `python -m streamlit run app/ui/streamlit_app.py`. Say: "Streamlit talks to the API, and if the API is not reachable it falls back to an in-process bot, which is how our public deployment works." Then switch to the public link.
@@ -81,12 +95,15 @@ Every segment ends with the four mandatory statements: (1) my GitHub contributio
    - `yes` -> claim ID returned, status SUBMITTED
 5. (2:50-3:20) **Run:** `pytest tests/test_api.py tests/test_scenarios.py -q`. Mention that the scenarios include negative and edge cases. Open `docs/transcripts/UC1.md` or `docs/test_report.md` for 5 seconds.
 6. (3:20-3:30) Show your PR (#4) on GitHub as commit evidence.
+7. (3:30-3:45) Run the full suite once: `pytest` (156 tests pass).
+
+**Closing (limitation):** the hosted demo's data resets on restart, and the LLM path was measured on a small set only.
 
 **Design decision:** one `build_manager` factory and an in-process fallback in the UI, so the same code runs behind the API, in the CLI, in tests and on the public URL. Also `CLAIMBOT_TODAY` pins the clock so "yesterday" scenarios give identical results in tests.
 
 **Challenge (documented in `docs/tech_decisions.md`):** newer FastAPI releases broke `TestClient` with the installed `opentelemetry-api`, so API tests failed. Resolved by pinning `fastapi==0.115.14`, which is why `requirements.txt` has an exact version.
 
-### 4.3 Nilesh (M1): NLU. 5:30-9:00
+### 4.3 Clip 3: Nilesh (M1), NLU, 3:15-4:15
 
 **Screen plan**
 1. (0:00-1:00) Code, `app/nlu/`:
@@ -108,11 +125,13 @@ Every segment ends with the four mandatory statements: (1) my GitHub contributio
 4. (2:40-3:10) **Run:** `pytest tests/test_nlu.py -q` (64 tests: parsing, intents, LLM guard-rails with a stub model, invalid JSON).
 5. (3:10-3:30) Show your PR (#3) on GitHub, and the initial scaffold commit.
 
+**Closing (limitation):** NLU is tuned to the phrasings we saw; the labelled set is team-written, so the reported accuracy is optimistic.
+
 **Design decision:** rules first, LLM second. Rules are fast (sub-millisecond), auditable and deterministic; the LLM is a safety net only below `INTENT_CONFIDENCE_THRESHOLD = 0.6`, with temperature 0, a fixed seed, and a timeout that falls back to rules.
 
 **Challenge:** the first evaluation run of the 1.5B model showed it overriding intents, copying the prompt's example slots, and inventing slot values on corrections. Resolved by guard-rails in `_llm_fallback` (the LLM may only relabel low-confidence turns with a content intent, rules win on conflict, invented correction slots are dropped, a policy paraphrase must cite a retrieved clause and add no new numbers) plus two intent-rule fixes, each covered by a test.
 
-### 4.4 JK (M2): dialogue, state, memory, NLG. 9:00-12:30
+### 4.4 Clip 4: JK (M2), dialogue, state, memory, NLG, 3:15-4:15
 
 **Screen plan**
 1. (0:00-1:10) Code, `app/dialogue/manager.py`: `DialogueManager.handle` (one turn end to end), `_dispatch` (routes by intent), `_collect` (slot filling, pending slot, retry counting), `_on_correct` (applies a correction to the right item and re-runs the policy), `_on_attach` (receipt attachment). Then `app/dialogue/state.py` (stages and session persistence), `memory.py` (short-term window, employee defaults) and `nlg.py` (`ask`, `review`, `policy_answer`).
@@ -128,11 +147,13 @@ Every segment ends with the four mandatory statements: (1) my GitHub contributio
 4. (2:50-3:20) **Run:** `pytest tests/test_dialogue.py -q` (27 tests: slot order, carry-over, corrections, multi-item, retries, hand-off).
 5. (3:20-3:30) Show your PR (#2) on GitHub.
 
+**Closing (limitation):** employee identity is a typed ID with no authentication, and one claim flow runs per session.
+
 **Design decision:** a deterministic frame-based dialogue manager (slots, stages, pending slot) instead of an LLM agent loop, so policy outcomes and retries are exact, testable and reproducible without a model.
 
 **Challenge:** pick the one you really faced and describe it in your own words. Candidates grounded in the code: deciding which item a correction applies to when there are several items ("actually it was 3,500" vs "attach receipt for the dinner", see `_resolve_attach_target`); telling a short answer to the pending question ("12000") apart from new information; stopping retry loops with the three-strikes hand-off. Say what failed, what you changed, and which test now guards it.
 
-### 4.5 Amey (M3): backend, policy, retrieval, tools, storage. 12:30-16:00
+### 4.5 Clip 5: Amey (M3), backend, policy, retrieval, tools, storage, 3:15-4:15
 
 **Screen plan**
 1. (0:00-1:10) Code, `app/backend/`:
@@ -155,19 +176,16 @@ Every segment ends with the four mandatory statements: (1) my GitHub contributio
 4. (2:50-3:20) **Run:** `pytest tests/test_policy_engine.py tests/test_rag.py -q` (30 tests: caps, receipts, FX, duplicates, approval tiers, stable citations, expected clause in the top 3).
 5. (3:20-3:30) Show your PR (#1) on GitHub.
 
+**Closing (limitation):** the policy, FX table and employees are synthetic, and SQLite with a single lock is not meant for concurrent load.
+
 **Design decision:** amounts and caps are computed by a deterministic engine from YAML rules; retrieval is used only to explain the policy with a citation. Answers are extractive (clause text plus `[Policy §x.y]`), so the bot cannot invent a limit.
 
 **Challenge:** pick the one you really faced and describe it in your own words. Candidates grounded in the code: grade- and headcount-dependent caps (the lodging cap differs by grade); converting foreign-currency items with the rate on or before the expense date (`fx.py`); getting stable `§` citations by chunking the policy per clause; duplicate detection against stored history. Say what failed, what you changed, and which test guards it.
 
-### 4.6 Wrap-up, 16:00-17:00 (all four)
+### 4.6 Clip 6: closing (Nilesh), about 0:30
 
-1. (Naveen, 16:00-16:15) Run the full `pytest` in the terminal: all 156 tests pass.
-2. One limitation each (about 10 seconds), from `docs/tech_decisions.md`:
-   - Nilesh: NLU is tuned to the phrasings we saw; the labelled set is team-written, so accuracy is optimistic.
-   - JK: employee identity is a typed ID, there is no authentication; one claim flow per session.
-   - Amey: policy, FX table and employees are synthetic; SQLite with a single lock is not for concurrent load.
-   - Naveen: the hosted demo data resets on restart, and the LLM path was measured on a small set only.
-3. (Nilesh, 16:40-17:00) Phase II in one sentence (`docs/phase2_proposal.md`), then "Thank you".
+1. (0:00-0:20) Show `docs/phase2_proposal.md` and say the Phase II extension in one sentence.
+2. (0:20-0:30) "That was ClaimBot. The code is in the GitHub repository at tag `assignment-1`, and the live demo is at the Streamlit link in the report. Thank you."
 
 ## 5. Do and do not
 
@@ -176,18 +194,30 @@ Every segment ends with the four mandatory statements: (1) my GitHub contributio
 - Do not show `.env`, the Streamlit **Secrets** panel, or any API key, anywhere in the video (the hosted LLM key lives there).
 - Do not scroll through large files; jump to the named function and talk for 20-30 seconds.
 - Do not read a script word for word, and do not present another member's module.
+- Do not depend on another member's clip: each clip has its own opening, body and closing.
+- Do not use a different resolution, zoom or audio setup from the others; the merge should look like one video.
 - If the live app misbehaves on a take, say so honestly and retake; do not edit it into something it is not.
 
-## 6. After recording
+## 6. After recording (Nilesh merges and uploads)
 
-1. Note the real start and end time of each segment and paste them into `docs/contribution_matrix.md` (the "Own functions explained in video" column) and into the report's contribution table.
+1. Collect the six files and check each is the right length and has clear audio. Keep the originals.
+2. Join them in the order of the table in section 2. Options: iMovie or QuickTime (Mac), Clipchamp (Windows), or ffmpeg if all clips share the same settings:
+
+   ```bash
+   # list.txt, one line per clip in order:  file '01_overview_nilesh.mp4'  ...  file '06_closing_nilesh.mp4'
+   ffmpeg -f concat -safe 0 -i list.txt -c:v libx264 -crf 20 -c:a aac -b:a 128k claimbot_demo.mp4
+   ```
+
+   Add the 5-second name caption at the start of clips 2-5 if the members have not already added it.
+3. Get each clip's start in the merged file by adding up the durations (`ffprobe -v error -show_entries format=duration -of csv=p=0 <file>` per clip). Check against the merged video by scrubbing to each start.
+4. Paste the real times into `docs/contribution_matrix.md` (the "Own functions explained in video" column) and into the report's contribution table:
 
    | Member | Reg. no. | Module | Video timestamp | Demonstrated | Repository evidence |
    |---|---|---|---|---|---|
-   | Nilesh Lohar | 2025AA05156 | NLU | `mm:ss-mm:ss` | UC2, LLM fallback, `tests/test_nlu.py` | PR #3, `app/nlu/*` |
-   | Jayakrishnan J. | 2025AA05072 | Dialogue | `mm:ss-mm:ss` | UC3, errors, `tests/test_dialogue.py` | PR #2, `app/dialogue/*` |
-   | S Naveen Kumar | 2025AA05014 | Interface and QA | `mm:ss-mm:ss` | startup, UC1, API tests, scenarios | PR #4, `app/api/*`, `app/ui/*`, `scripts/*` |
-   | Amey Mudras | 2025AA05442 | Backend | `mm:ss-mm:ss` | UC4, UC5, policy and RAG tests | PR #1, `app/backend/*` |
+   | S Naveen Kumar | 2025AA05014 | Interface and QA | `mm:ss-mm:ss` (clip 2) | startup, UC1, API tests, scenarios | PR #4, `app/api/*`, `app/ui/*`, `scripts/*` |
+   | Nilesh Lohar | 2025AA05156 | NLU | `mm:ss-mm:ss` (clip 3) | UC2, LLM fallback, `tests/test_nlu.py` | PR #3, `app/nlu/*` |
+   | Jayakrishnan J. | 2025AA05072 | Dialogue | `mm:ss-mm:ss` (clip 4) | UC3, errors, `tests/test_dialogue.py` | PR #2, `app/dialogue/*` |
+   | Amey Mudras | 2025AA05442 | Backend | `mm:ss-mm:ss` (clip 5) | UC4, UC5, policy and RAG tests | PR #1, `app/backend/*` |
 
-2. Upload to Microsoft Stream. Set sharing so faculty (institutional access) can open it, then open the link in a private window or another account and play it to the end.
-3. Put the Stream link and the GitHub link in the report. Check that the video is between 12 and 20 minutes.
+5. Check the merged file is between 12 and 20 minutes, then upload it to Microsoft Stream. Set sharing so faculty (institutional access) can open it, then open the link in a private window or another account and play it through.
+6. Put the Stream link and the GitHub link in the report, with the one line that the video was recorded in four parts and joined without content edits.
