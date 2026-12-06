@@ -1,0 +1,66 @@
+{"text": "hi", "ctx": {}, "intent": "greet", "slots": {}}
+{"text": "hello there", "ctx": {}, "intent": "greet", "slots": {}}
+{"text": "good morning", "ctx": {}, "intent": "greet", "slots": {}}
+{"text": "I need to claim a cab fare of Rs 850 from last Friday", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 850, "currency": "INR", "date": "2026-12-04"}}
+{"text": "paid 1,250 for an Uber on 3 Dec", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 1250, "date": "2026-12-03", "merchant": "Uber"}}
+{"text": "flight to Delhi cost ₹9,800 on 20 Nov, e-ticket is ticket.pdf", "ctx": {}, "intent": "start_claim", "slots": {"category": "air_travel", "amount": 9800, "currency": "INR", "date": "2026-11-20", "receipt_ref": "ticket.pdf"}}
+{"text": "hotel for 3 nights 18000", "ctx": {}, "intent": "start_claim", "slots": {"category": "lodging", "amount": 18000, "nights": 3}}
+{"text": "I stayed at the Taj from 10-12 Nov, total 21000", "ctx": {}, "intent": "start_claim", "slots": {"category": "lodging", "amount": 21000, "date": "2026-11-10", "nights": 2, "merchant": "Taj"}}
+{"text": "lunch 450 yesterday", "ctx": {}, "intent": "start_claim", "slots": {"category": "meals", "amount": 450, "date": "2026-12-04"}}
+{"text": "client dinner 6400 on 2 Dec with Arun Kumar and Divya Rao", "ctx": {}, "intent": "start_claim", "slots": {"category": "client_entertainment", "amount": 6400, "date": "2026-12-02", "attendees": ["Arun Kumar", "Divya Rao"]}}
+{"text": "bought a keyboard for 2,300 yesterday", "ctx": {}, "intent": "start_claim", "slots": {"category": "office_supplies", "amount": 2300, "date": "2026-12-04"}}
+{"text": "internet bill 899", "ctx": {}, "intent": "start_claim", "slots": {"category": "internet_phone", "amount": 899}}
+{"text": "AWS certification exam 9500, pre-approval PA-2201", "ctx": {}, "intent": "start_claim", "slots": {"category": "training", "amount": 9500, "pre_approval_id": "PA-2201"}}
+{"text": "45 USD for dinner on 1 Dec", "ctx": {}, "intent": "start_claim", "slots": {"category": "meals", "amount": 45, "currency": "USD", "date": "2026-12-01"}}
+{"text": "spent €120 on a taxi on 28 Nov", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 120, "currency": "EUR", "date": "2026-11-28"}}
+{"text": "what's the limit for hotel stays?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "how many days do I have to submit expenses", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "is alcohol reimbursable?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "do I need a receipt for a taxi?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "who approves claims above 25000?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "can I claim a taxi of 2000?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "actually it was 3200 not 2300", "ctx": {"has_items": true}, "intent": "correct", "slots": {"amount": 3200, "target": {"old_amount": 2300}}}
+{"text": "change the date to 28 Nov", "ctx": {"has_items": true}, "intent": "correct", "slots": {"date": "2026-11-28"}}
+{"text": "no, the hotel was 2 nights", "ctx": {"has_items": true}, "intent": "correct", "slots": {"nights": 2, "target": {"category": "lodging"}}}
+{"text": "make it 2500", "ctx": {"has_items": true}, "intent": "correct", "slots": {"amount": 2500}}
+{"text": "it was a taxi not a meal", "ctx": {"has_items": true}, "intent": "correct", "slots": {"category": "taxi", "target": {"category": "meals"}}}
+{"text": "remove the lunch", "ctx": {"has_items": true}, "intent": "remove_item", "slots": {"target": {"category": "meals"}}}
+{"text": "delete item 3", "ctx": {"has_items": true}, "intent": "remove_item", "slots": {"target": {"index": 2}}}
+{"text": "attach receipt R-5521", "ctx": {"has_items": true}, "intent": "attach_receipt", "slots": {"receipt_ref": "R-5521"}}
+{"text": "here is the invoice INV-2020.pdf for the hotel", "ctx": {"has_items": true}, "intent": "attach_receipt", "slots": {"receipt_ref": "INV-2020.pdf", "target": {"category": "lodging"}}}
+{"text": "status of C-000004", "ctx": {}, "intent": "check_status", "slots": {"claim_id": "C-000004"}}
+{"text": "where is my claim?", "ctx": {}, "intent": "check_status", "slots": {}}
+{"text": "show me my claim so far", "ctx": {"has_items": true}, "intent": "show_summary", "slots": {}}
+{"text": "yes", "ctx": {"stage": "CONFIRMING", "has_items": true}, "intent": "confirm_yes", "slots": {}}
+{"text": "no", "ctx": {"stage": "CONFIRMING", "has_items": true}, "intent": "confirm_no", "slots": {}}
+{"text": "submit", "ctx": {"stage": "CONFIRMING", "has_items": true}, "intent": "submit", "slots": {}}
+{"text": "reset", "ctx": {"has_items": true}, "intent": "cancel", "slots": {}}
+{"text": "cancel everything", "ctx": {"has_items": true}, "intent": "cancel", "slots": {}}
+{"text": "thanks!", "ctx": {}, "intent": "thanks", "slots": {}}
+{"text": "bye", "ctx": {}, "intent": "goodbye", "slots": {}}
+{"text": "what can you do?", "ctx": {}, "intent": "help", "slots": {}}
+{"text": "tell me a joke", "ctx": {}, "intent": "out_of_scope", "slots": {}}
+{"text": "what's the weather in Pune", "ctx": {}, "intent": "out_of_scope", "slots": {}}
+{"text": "12000", "ctx": {"pending_slot": "amount", "has_items": true}, "intent": "provide_info", "slots": {"amount": 12000}}
+{"text": "2 nights", "ctx": {"pending_slot": "nights", "has_items": true}, "intent": "provide_info", "slots": {"category": "lodging", "nights": 2}}
+{"text": "no receipt", "ctx": {"pending_slot": "receipt_ref", "has_items": true}, "intent": "provide_info", "slots": {"receipt_ref": "NONE"}}
+{"text": "R-8812", "ctx": {"pending_slot": "receipt_ref", "has_items": true}, "intent": "provide_info", "slots": {"receipt_ref": "R-8812"}}
+{"text": "Rahul and Priya", "ctx": {"pending_slot": "attendees", "has_items": true}, "intent": "provide_info", "slots": {"attendees": ["Rahul", "Priya"]}}
+{"text": "quarterly review with the Zenith team", "ctx": {"pending_slot": "purpose", "has_items": true}, "intent": "provide_info", "slots": {"purpose": "quarterly review with the Zenith team"}}
+{"text": "E1004", "ctx": {"pending_slot": "employee_id"}, "intent": "provide_info", "slots": {"employee_id": "E1004"}}
+{"text": "my employee id is E1002", "ctx": {}, "intent": "provide_info", "slots": {"employee_id": "E1002"}}
+{"text": "taxi 500 on 30 Dec", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 500}}
+{"text": "I took an auto to the client site, 180 rupees, today", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 180, "currency": "INR", "date": "2026-12-05"}}
+{"text": "breakfast 220", "ctx": {}, "intent": "start_claim", "slots": {"category": "meals", "amount": 220}}
+{"text": "ola ride 640 yesterday", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 640, "date": "2026-12-04"}}
+{"text": "need to expense a broadband bill of Rs 1,000", "ctx": {}, "intent": "start_claim", "slots": {"category": "internet_phone", "amount": 1000, "currency": "INR"}}
+{"text": "also add a lunch of 380 today", "ctx": {"has_items": true}, "intent": "start_claim", "slots": {"category": "meals", "amount": 380, "date": "2026-12-05"}}
+{"text": "claim for team lunch 1200 yesterday", "ctx": {}, "intent": "start_claim", "slots": {"category": "meals", "amount": 1200, "date": "2026-12-04"}}
+{"text": "stay at Marriott 2 nights 15000 on 1 Dec", "ctx": {}, "intent": "start_claim", "slots": {"category": "lodging", "amount": 15000, "nights": 2, "date": "2026-12-01", "merchant": "Marriott"}}
+{"text": "how long do I have to submit a claim?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "can I expense a beer with dinner?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "can I get reimbursed for a gym membership?", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "dropped about 1800 on cab rides to the client site on the 3rd", "ctx": {}, "intent": "start_claim", "slots": {"category": "taxi", "amount": 1800, "date": "2026-12-03"}}
+{"text": "Also file 1000 for train ticket", "ctx": {"has_items": true}, "intent": "provide_info", "slots": {"category": "rail_bus", "amount": 1000}}
+{"text": "metro pass 800 yesterday", "ctx": {}, "intent": "provide_info", "slots": {"category": "rail_bus", "amount": 800, "date": "2026-12-04"}}
+{"text": "add another for train ticket to Mumbai of 1350 for conference this was on 22nd Nov", "ctx": {"has_items": true}, "intent": "provide_info", "slots": {"category": "rail_bus", "amount": 1350, "date": "2026-11-22", "purpose": "conference"}}
