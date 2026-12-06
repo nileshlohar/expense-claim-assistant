@@ -1,0 +1,12 @@
+{"text": "I coughed up two thousand rupees for a cab last friday", "ctx": {}, "intent": "provide_info", "slots": {"category": "taxi", "amount": 2000, "date": "2026-12-04"}}
+{"text": "spent twelve hundred on an ola ride yesterday", "ctx": {}, "intent": "provide_info", "slots": {"category": "taxi", "amount": 1200, "date": "2026-12-04"}}
+{"text": "paid five thousand for the hotel for 2 nights from 3-5 Dec", "ctx": {}, "intent": "provide_info", "slots": {"category": "lodging", "amount": 5000, "date": "2026-12-03", "nights": 2}}
+{"text": "my lunch with the vendor cost 750 yesterday", "ctx": {}, "intent": "provide_info", "slots": {"category": "meals", "amount": 750, "date": "2026-12-04"}}
+{"text": "forked out 3200 for a flight to Pune on 2 Dec", "ctx": {}, "intent": "provide_info", "slots": {"category": "air_travel", "amount": 3200, "date": "2026-12-02"}}
+{"text": "had to buy a new mouse for 899 today", "ctx": {}, "intent": "provide_info", "slots": {"category": "office_supplies", "amount": 899, "date": "2026-12-05"}}
+{"text": "scratch that, make the amount fifteen hundred", "ctx": {"has_items": true}, "intent": "correct", "slots": {"amount": 1500}}
+{"text": "oops I gave you the wrong date, it was last wednesday", "ctx": {"has_items": true}, "intent": "correct", "slots": {"date": "2026-12-02"}}
+{"text": "is there a ceiling on what I can put down for a hotel room", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "what's the deadline for sending in my bills", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "do the finance folks need to sign off on big claims", "ctx": {}, "intent": "ask_policy", "slots": {}}
+{"text": "whats the capital of france", "ctx": {}, "intent": "out_of_scope", "slots": {}}
