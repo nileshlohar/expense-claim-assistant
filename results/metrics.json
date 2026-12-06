@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-05",
+  "llm_backend": "none",
+  "runs": 3,
+  "deterministic_across_runs": true,
+  "nlu": {
+    "n": 65,
+    "intent_acc_strict": 0.8,
+    "intent_acc_merged": 1.0,
+    "slot_precision": 1.0,
+    "slot_recall": 1.0,
+    "slot_f1": 1.0,
+    "slot_f1_by_key": {
+      "amount": 1.0,
+      "attendees": 1.0,
+      "category": 1.0,
+      "claim_id": 1.0,
+      "currency": 1.0,
+      "date": 1.0,
+      "employee_id": 1.0,
+      "merchant": 1.0,
+      "nights": 1.0,
+      "pre_approval_id": 1.0,
+      "purpose": 1.0,
+      "receipt_ref": 1.0,
+      "target": 1.0
+    },
+    "errors": []
+  },
+  "policy": {
+    "n": 27,
+    "correct": 27,
+    "rows": [
+      {
+        "case": "taxi within cap",
+        "expected": "OK / 2000",
+        "actual": "OK / 2000",
+        "pass": true
+      },
+      {
+        "case": "taxi over cap",
+        "expected": "CAPPED / 3000",
+        "actual": "CAPPED / 3000",
+        "pass": true
+      },
+      {
+        "case": "taxi 500 needs no receipt",
+        "expected": "OK / 500",
+        "actual": "OK / 500",
+        "pass": true
+      },
+      {
+        "case": "taxi 501 needs receipt",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 501",
+        "pass": true
+      },
+      {
+        "case": "meal 900 needs receipt",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 900",
+        "pass": true
+      },
+      {
+        "case": "meal over daily cap",
+        "expected": "CAPPED / 1500",
+        "actual": "CAPPED / 1500",
+        "pass": true
+      },
+      {
+        "case": "train over cap",
+        "expected": "CAPPED / 5000",
+        "actual": "CAPPED / 5000",
+        "pass": true
+      },
+      {
+        "case": "train 501 needs ticket",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 501",
+        "pass": true
+      },
+      {
+        "case": "air over cap",
+        "expected": "CAPPED / 15000",
+        "actual": "CAPPED / 15000",
+        "pass": true
+      },
+      {
+        "case": "air always needs ticket",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 5000",
+        "pass": true
+      },
+      {
+        "case": "lodging G3 capped",
+        "expected": "CAPPED / 12000",
+        "actual": "CAPPED / 12000",
+        "pass": true
+      },
+      {
+        "case": "lodging G4 higher cap",
+        "expected": "OK / 15000",
+        "actual": "OK / 15000",
+        "pass": true
+      },
+      {
+        "case": "lodging needs invoice",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 1000",
+        "pass": true
+      },
+      {
+        "case": "entertainment capped per head",
+        "expected": "CAPPED / 7500",
+        "actual": "CAPPED / 7500",
+        "pass": true
+      },
+      {
+        "case": "entertainment needs attendees",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 2500",
+        "pass": true
+      },
+      {
+        "case": "supplies capped",
+        "expected": "CAPPED / 5000",
+        "actual": "CAPPED / 5000",
+        "pass": true
+      },
+      {
+        "case": "internet capped",
+        "expected": "CAPPED / 1000",
+        "actual": "CAPPED / 1000",
+        "pass": true
+      },
+      {
+        "case": "training needs pre-approval",
+        "expected": "NEEDS_DOCS",
+        "actual": "NEEDS_DOCS / 8000",
+        "pass": true
+      },
+      {
+        "case": "training with pre-approval",
+        "expected": "OK / 8000",
+        "actual": "OK / 8000",
+        "pass": true
+      },
+      {
+        "case": "alcohol rejected",
+        "expected": "REJECTED / 0",
+        "actual": "REJECTED / 0",
+        "pass": true
+      },
+      {
+        "case": "30 days old still valid",
+        "expected": "OK / 500",
+        "actual": "OK / 500",
+        "pass": true
+      },
+      {
+        "case": "31 days old expired",
+        "expected": "REJECTED / 0",
+        "actual": "REJECTED / 0",
+        "pass": true
+      },
+      {
+        "case": "future date rejected",
+        "expected": "REJECTED / 0",
+        "actual": "REJECTED / 0",
+        "pass": true
+      },
+      {
+        "case": "negative amount rejected",
+        "expected": "REJECTED / 0",
+        "actual": "REJECTED / 0",
+        "pass": true
+      },
+      {
+        "case": "claim total 2,000 -> §10.1",
+        "expected": "10.1",
+        "actual": "10.1",
+        "pass": true
+      },
+      {
+        "case": "claim total 12,000 -> §10.2",
+        "expected": "10.2",
+        "actual": "10.2",
+        "pass": true
+      },
+      {
+        "case": "claim total 30,000 -> §10.3",
+        "expected": "10.3",
+        "actual": "10.3",
+        "pass": true
+      }
+    ]
+  },
+  "retrieval": {
+    "n": 23,
+    "hit@1": 0.9565217391304348,
+    "hit@3": 1.0,
+    "mrr@3": 0.9782608695652174,
+    "misses": [],
+    "off_topic_rejected": 3,
+    "off_topic_total": 3
+  },
+  "scenarios": {
+    "n": 13,
+    "passed": 13,
+    "rows": [
+      {
+        "id": "UC1",
+        "title": "Simple compliant claim",
+        "turns": 2,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC2",
+        "title": "Missing information collected over several turns",
+        "turns": 6,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC3",
+        "title": "User correction re-applies the policy",
+        "turns": 3,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC4",
+        "title": "Missing documentation flagged, then attached",
+        "turns": 6,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC5",
+        "title": "Policy question with citation, then resume the claim",
+        "turns": 6,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC6",
+        "title": "Multi-item claim with foreign currency",
+        "turns": 7,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "UC7",
+        "title": "Claim status and late receipt",
+        "turns": 6,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N1",
+        "title": "Invalid amounts repeated -> hand-off",
+        "turns": 4,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N2",
+        "title": "Future date refused",
+        "turns": 1,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N3",
+        "title": "Expired expense rejected by policy (§1.2)",
+        "turns": 2,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N4",
+        "title": "Alcohol rejected, then food-only correction",
+        "turns": 3,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N5",
+        "title": "Unsupported currency",
+        "turns": 1,
+        "pass": true,
+        "failures": []
+      },
+      {
+        "id": "N6",
+        "title": "Off-topic and empty input",
+        "turns": 2,
+        "pass": true,
+        "failures": []
+      }
+    ],
+    "avg_turns_uc": 5.142857142857143
+  },
+  "latency_ms": {
+    "nlu_parse_p50": 0.08020800305530429,
+    "nlu_parse_p95": 0.17800001660361886,
+    "turn_p50": 0.14,
+    "turn_p95": 0.31,
+    "turn_max": 0.63
+  }
+}
