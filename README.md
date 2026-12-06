@@ -134,7 +134,7 @@ results/      metrics.json  metrics.md
 - [Architecture diagrams](docs/architecture.md) | [Use cases](docs/use_cases.md) | [Technology decisions](docs/tech_decisions.md)
 - [Test report](docs/test_report.md) | [Evaluation results](results/metrics.md) | [LLM vs rules](results/llm_vs_rules.md) | [Transcripts](docs/transcripts/index.md)
 - [Contribution matrix](docs/contribution_matrix.md)
-- UI screenshot: [docs/ui_screenshot.png](docs/ui_screenshot.png) (captured locally; the team still needs its own Prayogshala screenshots)
+- UI screenshot: [docs/ui_screenshot.png](docs/ui_screenshot.png) | Prayogshala run (pytest 156 passed + CLI claim flow): [docs/prayogshala_screenshot.png](docs/prayogshala_screenshot.png)
 - [Report outline](docs/report_outline.md) | [Phase II proposal](docs/phase2_proposal.md)
 
 ## Scope
