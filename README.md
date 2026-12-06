@@ -1,5 +1,7 @@
 # ClaimBot - Expense Claim Assistant
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://expense-claim-assistant.streamlit.app/)
+
 Task-oriented conversational AI for **Assignment 1, Phase I** (Conversational AI, S1-26_AIMLCZG521, BITS Pilani WILP).
 Project: Appendix A #21 *Expense claim assistant* - **collect claim details, apply a sample expense policy, flag missing documentation.**
 
@@ -17,7 +19,7 @@ python3.11 -m venv .venv && source .venv/bin/activate     # every new terminal: 
 pip install -r requirements.txt     # or: pip install -r requirements.lock  (exact versions used for the reported results)
 cp .env.example .env            # optional; defaults work as-is
 
-pytest                          # 154 tests, deterministic (date pinned by pytest.ini)
+pytest                          # 156 tests, deterministic (date pinned by pytest.ini)
 
 # 1) API + Streamlit UI (two terminals)
 python -m uvicorn app.api.main:app --port 8000
@@ -72,6 +74,8 @@ LLM_BACKEND=ollama python scripts/run_transcripts.py  # -> docs/transcripts_olla
 
 ## Public demo (Streamlit Community Cloud)
 
+**Live app: https://expense-claim-assistant.streamlit.app/** (synthetic data only; the app sleeps when idle, so the first load can take a minute).
+
 The Streamlit app runs the whole bot in-process when no API is reachable, so it deploys on its own.
 
 1. share.streamlit.io -> *New app* -> repo `nileshlohar/expense-claim-assistant`, branch `main`, main file `app/ui/streamlit_app.py`, Python 3.11.
@@ -82,7 +86,7 @@ The Streamlit app runs the whole bot in-process when no API is reachable, so it 
    # optional hosted LLM fallback instead of the local Qwen model:
    # LLM_BACKEND = "groq"
    # GROQ_API_KEY = "..."
-   # GROQ_MODEL = "llama-3.1-8b-instant"   # check the model is still listed in the Groq console
+   # GROQ_MODEL = "qwen/qwen3.8-27b"   # Preview model on Groq; check it is still listed in the console
    ```
 3. Data is synthetic and the SQLite file is wiped on restart (claim IDs reset). With `groq`, user text is sent to Groq;
    if the key is missing, rate-limited or the call fails, the bot silently uses the rules.

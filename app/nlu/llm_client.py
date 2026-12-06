@@ -88,7 +88,7 @@ class GroqClient:
     def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, timeout: Optional[float] = None,
                  base_url: Optional[str] = None):
         self.api_key = api_key or config.env("GROQ_API_KEY")
-        self.model = model or config.env("GROQ_MODEL", "llama-3.1-8b-instant")
+        self.model = model or config.env("GROQ_MODEL", "qwen/qwen3.8-27b")
         self.base_url = (base_url or config.env("GROQ_BASE_URL", "https://api.groq.com/openai/v1")).rstrip("/")
         self.timeout = float(timeout or config.env("LLM_TIMEOUT_S", "20"))
         self.name = f"groq:{self.model}"
@@ -111,9 +111,13 @@ class GroqClient:
                 },
                 timeout=self.timeout,
             )
-            r.raise_for_status()
-            return r.json()["choices"][0]["message"]["content"]
-        except Exception as exc:  # network, 429, timeout, bad payload ... -> fall back to rules
+            if r.status_code >= 400:
+                log.warning("groq call failed: HTTP %s %s; falling back to rules", r.status_code, r.text[:200])
+                return None
+            text = r.json()["choices"][0]["message"]["content"] or ""
+            # thinking models may prepend their reasoning; keep only the answer
+            return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip() or None
+        except Exception as exc:  # network, timeout, bad payload ... -> fall back to rules
             log.warning("groq call failed (%s); falling back to rules", type(exc).__name__)
             return None
         finally:

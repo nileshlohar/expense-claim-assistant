@@ -1,6 +1,6 @@
 # PDF report outline (to be written by the team; names and registration numbers go on the cover page)
 
-1. **Cover page**: project title (ClaimBot, Appendix A #21), team members with reg. numbers, repo URL, tag `assignment-1`, video link.
+1. **Cover page**: project title (ClaimBot, Appendix A #21), team members with reg. numbers, repo URL, live demo URL (https://expense-claim-assistant.streamlit.app/), tag `assignment-1`, video link.
 2. **Problem and use cases** (1 mark): `docs/use_cases.md`; users, boundary, measurable objectives.
 3. **Architecture** (2 marks): the four diagrams from `docs/architecture.md` exported as images, with a paragraph per component; state contract; course-module mapping (L1-L8).
 4. **Implementation** (4 marks): per-layer description (NLU, dialogue, backend, interface); how context carry-over, missing-info prompts and corrections work; error handling and retry limit; tool schemas; RAG with citations. Include transcript excerpts from `docs/transcripts/` (UC1-UC5 at minimum).

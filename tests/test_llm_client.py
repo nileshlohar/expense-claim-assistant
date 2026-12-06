@@ -7,12 +7,14 @@ from app.nlu.llm_client import GroqClient, NullClient, get_llm_client
 
 
 class _Resp:
+    text = ""
+
     def __init__(self, payload=None, status=200):
-        self._payload, self.status = payload, status
+        self._payload, self.status_code = payload, status
 
     def raise_for_status(self):
-        if self.status >= 400:
-            raise requests.HTTPError(f"{self.status}")
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}")
 
     def json(self):
         return self._payload
@@ -45,6 +47,21 @@ def test_groq_parses_openai_style_reply_and_sends_expected_request(monkeypatch):
 def test_groq_rate_limit_or_bad_payload_falls_back_to_none(monkeypatch, resp):
     monkeypatch.setattr(llm_client.requests, "post", lambda *a, **k: resp)
     assert GroqClient(api_key="k").generate("s", "u") is None
+
+
+def test_groq_strips_thinking_block(monkeypatch):
+    reply = "<think>maybe {\"a\": 1}</think>\n{\"intent\": \"correct\"}"
+    monkeypatch.setattr(llm_client.requests, "post", lambda *a, **k: _Resp({"choices": [{"message": {"content": reply}}]}))
+    assert GroqClient(api_key="k").generate("s", "u") == '{"intent": "correct"}'
+
+
+def test_groq_http_error_logs_status_and_returns_none(monkeypatch, caplog):
+    class R(_Resp):
+        text = '{"error": "model not found"}'
+    monkeypatch.setattr(llm_client.requests, "post", lambda *a, **k: R(status=404))
+    with caplog.at_level("WARNING", logger="claimbot.llm"):
+        assert GroqClient(api_key="k").generate("s", "u") is None
+    assert "HTTP 404" in caplog.text
 
 
 def test_groq_network_error_falls_back_to_none(monkeypatch):
