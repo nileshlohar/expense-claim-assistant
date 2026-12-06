@@ -1,5 +1,7 @@
 # ClaimBot - Expense Claim Assistant
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://expense-claim-assistant.streamlit.app/)
+
 Task-oriented conversational AI for **Assignment 1, Phase I** (Conversational AI, S1-26_AIMLCZG521, BITS Pilani WILP).
 Project: Appendix A #21 *Expense claim assistant* - **collect claim details, apply a sample expense policy, flag missing documentation.**
 
