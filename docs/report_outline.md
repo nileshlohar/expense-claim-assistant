@@ -7,5 +7,5 @@
 5. **Technology choices**: `docs/tech_decisions.md` table; model ID, versions, settings.
 6. **Testing and evaluation** (1 mark): `docs/test_report.md` (>= 7 tests, >= 2 negative, expected vs actual) and `results/metrics.md` with the optimism caveat.
 7. **Individual contributions** (2 marks): `docs/contribution_matrix.md` filled in, commit evidence, video timestamps.
-8. **Prayogshala evidence**: screenshots of the app running on the lab machine (to be captured by the team).
+8. **Prayogshala evidence**: `docs/prayogshala_screenshot.png` - lab terminal showing `pytest` (156 passed) and the CLI chat (`python -m app.cli --employee E1001`): duplicate flag, date correction, submit, then a second multi-turn claim with missing-info prompts. Add further screenshots here if the team captures more.
 9. **Limitations and Phase II plan**: `docs/phase2_proposal.md`.
