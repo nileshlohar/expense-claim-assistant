@@ -131,29 +131,31 @@ Clips are self-contained: do not refer to "the previous speaker" or "the next sp
 
 **Challenge:** the first evaluation run of the 1.5B model showed it overriding intents, copying the prompt's example slots, and inventing slot values on corrections. Resolved by guard-rails in `_llm_fallback` (the LLM may only relabel low-confidence turns with a content intent, rules win on conflict, invented correction slots are dropped, a policy paraphrase must cite a retrieved clause and add no new numbers) plus two intent-rule fixes, each covered by a test.
 
-### 4.4 Clip 4: JK (M2), dialogue, state, memory, NLG, about 3:30
+### 4.4 Clip 4: JK (M2), dialogue, state, memory, NLG, about 3:30 (presented by Nilesh on JK's behalf)
+
+Nilesh speaks this clip. He says clearly at the start that he is presenting on Jayakrishnan's behalf, and speaks about JK in the third person ("he", "his"). Everything shown is JK's own work, from his PR and his files.
 
 **Tabs needed (3):** GitHub PR #2 "Files changed", the live Streamlit app (E1001, New conversation), and the Prayogshala terminal (only for the test run). The PR tab and the app alone are not enough: the assignment requires running a test, and the test run is the part that needs the terminal.
 
 **Script (read it in your own words; the file and function names are what matter)**
 
-1. **Opening (0:00-0:10).** "I am Jayakrishnan J., registration 2025AA05072. I own the dialogue layer: it decides what ClaimBot says next."
-2. **My contribution (0:10-0:50).** Show PR #2, "Files changed". Scroll to `app/dialogue/manager.py`, `state.py`, `memory.py`, `nlg.py`, and `tests/test_dialogue.py`.
-   "My pull request adds the dialogue manager, the conversation state, the memory, the reply templates and the dialogue tests. The manager takes what the NLU understood, updates the claim, and picks the next step: ask for a missing detail, show the policy result, or submit."
-3. **Design decision (0:50-1:20).** Stay on `manager.py`, at `_dispatch` and `_collect`.
-   "I used a fixed, rule-based dialogue flow instead of letting an LLM drive the conversation. The state tracks the stage, which item is active and which detail the bot is waiting for. That makes every reply predictable and testable, and it works without a model."
-4. **Live demo, correction (1:20-2:20).** Switch to the app. Type one line at a time:
+1. **Opening (0:00-0:20).** "I am Nilesh Lohar, registration 2025AA05156. In this part I am presenting on behalf of my teammate Jayakrishnan J., registration 2025AA05072. He owns the dialogue layer of ClaimBot: the part that decides what the bot says next. Everything I show now is his work."
+2. **His contribution (0:20-1:00).** Show PR #2, "Files changed". Scroll to `app/dialogue/manager.py`, `state.py`, `memory.py`, `nlg.py`, and `tests/test_dialogue.py`.
+   "This is Jayakrishnan's pull request, number 2. It adds the dialogue manager, the conversation state, the memory, the reply templates and the dialogue tests. The manager takes what the NLU understood, updates the claim, and picks the next step: ask for a missing detail, show the policy result, or submit."
+3. **His design decision (1:00-1:30).** Stay on `manager.py`, at `_dispatch` and `_collect`.
+   "His main design decision was a fixed, rule-based dialogue flow instead of letting an LLM drive the conversation. The state tracks the stage, which item is active and which detail the bot is waiting for. That makes every reply predictable and testable, and it works without a model."
+4. **Live demo, correction (1:30-2:30).** Switch to the app. Type one line at a time:
    - `taxi yesterday Rs 2000 receipt R-11 for client visit`
    - `actually it was 3,500 not 2,000`
    - `yes`
 
-   "I gave a taxi claim in one message. Then I corrected the amount. The bot changed the same item, did not create a new one, and ran the policy again. The reimbursable amount is now the taxi cap, with the clause cited. The sidebar shows the totals changing."
-5. **Run my test (2:20-2:45).** Switch to the terminal: `pytest tests/test_dialogue.py -q`.
-   "These are my 27 dialogue tests: asking for missing details in order, carrying context, corrections, several items, and the three-strikes hand-off. All pass."
-6. **Challenge (2:45-3:25).** Back on GitHub, open `_resolve_attach_target` in `manager.py`, then the test `test_attach_goes_to_the_complete_item_not_the_half_filled_active_one` in `tests/test_dialogue.py`.
-   "A problem I found by testing by hand: attaching a receipt when the claim has two items. I entered a train ticket without a receipt, then said 'another train ticket', so the bot was asking for the second amount. Then I said 'attach train.pdf to my earlier claim'. My first version attached the file to the item the bot was currently asking about. That was the unfinished one, so the first ticket stayed without a receipt."
-   "I fixed it so an item number you say always wins, otherwise the file goes to the first finished item that has no receipt, and only then to the current item. There is a test for this, and for attaching the same file twice."
-7. **Closing (3:25-3:40).** "One limitation: the employee is identified by a typed ID with no login, and each session handles one claim at a time."
+   "This is the use case his layer handles: a user correction. I give a taxi claim in one message, then correct the amount. The bot changes the same item, does not create a new one, and runs the policy again. The reimbursable amount is now the taxi cap, with the clause cited. The sidebar shows the totals changing."
+5. **Running his test (2:30-2:55).** Switch to the terminal: `pytest tests/test_dialogue.py -q`.
+   "These are his 27 dialogue tests: asking for missing details in order, carrying context, corrections, several items, and the three-strikes hand-off. All of them pass."
+6. **His challenge (2:55-3:35).** Back on GitHub, open `_resolve_attach_target` in `manager.py`, then the test `test_attach_goes_to_the_complete_item_not_the_half_filled_active_one` in `tests/test_dialogue.py`.
+   "A problem he found by testing by hand: attaching a receipt when the claim has two items. He entered a train ticket without a receipt, then said 'another train ticket', so the bot was asking for the second amount. Then he said 'attach train.pdf to my earlier claim'. The first version attached the file to the item the bot was currently asking about. That was the unfinished one, so the first ticket stayed without a receipt."
+   "He fixed it so an item number the user says always wins, otherwise the file goes to the first finished item that has no receipt, and only then to the current item. There is a test for this, and for attaching the same file twice."
+7. **Closing (3:35-3:50).** "One limitation of his layer: the employee is identified by a typed ID with no login, and each session handles one claim at a time."
 
 **Optional, only if time allows (not required):** error handling in the app. `I had lunch yesterday`, then `-500`, `abc`, `0`: after three unusable answers the bot hands off to the finance desk.
 
