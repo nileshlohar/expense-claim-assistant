@@ -19,7 +19,7 @@ Each layer was merged into `main` through one pull request. The PRs were squash-
 
 | Member | Commit on `main` | Pull request | Own functions explained in video (timestamps) | Individual contribution summary |
 |---|---|---|---|---|
-| M1 Nilesh Lohar | `bae1593` (scaffold), `4114ba7`, plus the final docs/eval PR | #3, #5 | _add after recording_ | NLU layer, LLM fallback and its guards, NLU labelled sets, LLM-vs-rules evaluation, repo scaffold, documentation |
-| M2 Jayakrishnan J. | `f391c7d` | #2 | _add after recording_ | Dialogue manager, state, memory, NLG, dialogue tests |
-| M3 Amey Mudras | `290e3dc` | #1 | _add after recording_ | Schemas, policy engine, policy RAG, tools, claims store, backend data and tests |
-| M4 S Naveen Kumar | `279c3ac` | #4 | _add after recording_ | API, UI, CLI, factory, scenarios, transcripts, evaluation, API/scenario tests, README |
+| M1 Nilesh Lohar | `bae1593` (scaffold), `4114ba7`, plus the final docs/eval PR | #3, #5 | 0:00-2:10 (overview), 5:06-9:24 (NLU), 19:06-19:37 (closing) | NLU layer, LLM fallback and its guards, NLU labelled sets, LLM-vs-rules evaluation, repo scaffold, documentation |
+| M2 Jayakrishnan J. | `f391c7d` | #2 | 9:24-13:11 | Dialogue manager, state, memory, NLG, dialogue tests |
+| M3 Amey Mudras | `290e3dc` | #1 | 13:11-19:06 | Schemas, policy engine, policy RAG, tools, claims store, backend data and tests |
+| M4 S Naveen Kumar | `279c3ac` | #4 | 2:10-5:06 | API, UI, CLI, factory, scenarios, transcripts, evaluation, API/scenario tests, README |
