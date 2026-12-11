@@ -131,38 +131,31 @@ Clips are self-contained: do not refer to "the previous speaker" or "the next sp
 
 **Challenge:** the first evaluation run of the 1.5B model showed it overriding intents, copying the prompt's example slots, and inventing slot values on corrections. Resolved by guard-rails in `_llm_fallback` (the LLM may only relabel low-confidence turns with a content intent, rules win on conflict, invented correction slots are dropped, a policy paraphrase must cite a retrieved clause and add no new numbers) plus two intent-rule fixes, each covered by a test.
 
-### 4.4 Clip 4: JK (M2), dialogue, state, memory, NLG, 3:15-4:15
+### 4.4 Clip 4: JK (M2), dialogue, state, memory, NLG, about 3:30
 
-**Screen plan**
-1. (0:00-1:10) Code, `app/dialogue/manager.py`: `DialogueManager.handle` (one turn end to end), `_dispatch` (routes by intent), `_collect` (slot filling, pending slot, retry counting), `_on_correct` (applies a correction to the right item and re-runs the policy), `_on_attach` (receipt attachment). Then `app/dialogue/state.py` (stages and session persistence), `memory.py` (short-term window, employee defaults) and `nlg.py` (`ask`, `review`, `policy_answer`).
-2. (1:10-2:10) **UC3 live** (New conversation): user correction re-applies the policy:
+**Tabs needed (3):** GitHub PR #2 "Files changed", the live Streamlit app (E1001, New conversation), and the Prayogshala terminal (only for the test run). The PR tab and the app alone are not enough: the assignment requires running a test, and the test run is the part that needs the terminal.
+
+**Script (read it in your own words; the file and function names are what matter)**
+
+1. **Opening (0:00-0:10).** "I am Jayakrishnan J., registration 2025AA05072. I own the dialogue layer: it decides what ClaimBot says next."
+2. **My contribution (0:10-0:50).** Show PR #2, "Files changed". Scroll to `app/dialogue/manager.py`, `state.py`, `memory.py`, `nlg.py`, and `tests/test_dialogue.py`.
+   "My pull request adds the dialogue manager, the conversation state, the memory, the reply templates and the dialogue tests. The manager takes what the NLU understood, updates the claim, and picks the next step: ask for a missing detail, show the policy result, or submit."
+3. **Design decision (0:50-1:20).** Stay on `manager.py`, at `_dispatch` and `_collect`.
+   "I used a fixed, rule-based dialogue flow instead of letting an LLM drive the conversation. The state tracks the stage, which item is active and which detail the bot is waiting for. That makes every reply predictable and testable, and it works without a model."
+4. **Live demo, correction (1:20-2:20).** Switch to the app. Type one line at a time:
    - `taxi yesterday Rs 2000 receipt R-11 for client visit`
    - `actually it was 3,500 not 2,000`
-   - the bot updates the same item and the reimbursable amount becomes 3,000 with the taxi cap `[§4.2]`; point at the sidebar totals changing
    - `yes`
-3. (2:10-2:50) **Error handling live** (New conversation): retry limit and hand-off:
-   - `I had lunch yesterday`
-   - `-500`, then `abc`, then `0`
-   - after three unusable answers the bot hands off to the finance desk. Optionally, in another chat: `taxi 500 on 30 Dec` (a future date is refused with an explanation).
-4. (2:50-3:20) **Run:** `pytest tests/test_dialogue.py -q` (27 tests: slot order, carry-over, corrections, multi-item, retries, hand-off).
-5. (3:20-3:30) Show your PR (#2) on GitHub.
 
-**Closing (limitation):** employee identity is a typed ID with no authentication, and one claim flow runs per session.
+   "I gave a taxi claim in one message. Then I corrected the amount. The bot changed the same item, did not create a new one, and ran the policy again. The reimbursable amount is now the taxi cap, with the clause cited. The sidebar shows the totals changing."
+5. **Run my test (2:20-2:45).** Switch to the terminal: `pytest tests/test_dialogue.py -q`.
+   "These are my 27 dialogue tests: asking for missing details in order, carrying context, corrections, several items, and the three-strikes hand-off. All pass."
+6. **Challenge (2:45-3:25).** Back on GitHub, open `_resolve_attach_target` in `manager.py`, then the test `test_attach_goes_to_the_complete_item_not_the_half_filled_active_one` in `tests/test_dialogue.py`.
+   "A problem I found by testing by hand: attaching a receipt when the claim has two items. I entered a train ticket without a receipt, then said 'another train ticket', so the bot was asking for the second amount. Then I said 'attach train.pdf to my earlier claim'. My first version attached the file to the item the bot was currently asking about. That was the unfinished one, so the first ticket stayed without a receipt."
+   "I fixed it so an item number you say always wins, otherwise the file goes to the first finished item that has no receipt, and only then to the current item. There is a test for this, and for attaching the same file twice."
+7. **Closing (3:25-3:40).** "One limitation: the employee is identified by a typed ID with no login, and each session handles one claim at a time."
 
-**Design decision:** a deterministic frame-based dialogue manager (slots, stages, pending slot) instead of an LLM agent loop, so policy outcomes and retries are exact, testable and reproducible without a model.
-
-**Challenge: attaching a receipt to the right item in a multi-item claim** (found by manual testing; code in `_resolve_attach_target`, tests in `tests/test_dialogue.py`).
-
-*What to show (about 30 seconds, after the test run, while the passing output is on screen):* open `manager.py` at `_resolve_attach_target`, then the test `test_attach_goes_to_the_complete_item_not_the_half_filled_active_one` and its helper `_two_items_second_incomplete`.
-
-*What to say:*
-> "My challenge was attaching a document when the claim has more than one item. In manual testing I entered one train ticket with no receipt, then said 'also another train ticket'. The bot was now in the middle of asking for the amount of item 2. Then I typed 'I meant to attach train.pdf to my earlier claim'. The obvious rule is to attach the file to the active item, the one the bot is currently asking about. That is the wrong item: it is the half-filled one, so the receipt would land on a claim that has no amount yet, while item 1 stays flagged as missing documentation."
->
-> "I fixed it in `_resolve_attach_target`. An explicit item number always wins. Otherwise the file goes to the earliest item that is already complete but still has no receipt, and only if there is none does it fall back to the active item. I also made attaching the same file twice a no-op with a message that it is already attached, and submit refuses while any item is incomplete."
->
-> "Each case has its own test: the file goes to the complete item, attaching the same file again changes nothing, an explicit 'item 1' moves it, a typo'd attach-and-submit is blocked by the incomplete item, and a new expense after submission is not mistaken for a receipt. All of them are in the tests that just passed."
-
-*If you run short on time:* keep the first paragraph and one sentence of the fix ("complete item first, active item last, explicit number always wins"), and name only the first test.
+**Optional, only if time allows (not required):** error handling in the app. `I had lunch yesterday`, then `-500`, `abc`, `0`: after three unusable answers the bot hands off to the finance desk.
 
 ### 4.5 Clip 5: Amey (M3), backend, policy, retrieval, tools, storage, 3:15-4:15
 
