@@ -2,6 +2,8 @@
 
 Team: Nilesh Lohar (2025AA05156), Jayakrishnan J. (2025AA05072), S Naveen Kumar (2025AA05014), Amey Mudras (2025AA05442).
 
+Demo video: [Microsoft Stream](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05156_wilp_bits-pilani_ac_in/IQCsCk8Q0fVzRpb9d60uLtenAR9EujiRu4EIYj3xaZqSjpw?e=jddgQK&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (19:37). Timestamps below refer to this video.
+
 Ownership by architecture layer. Each member committed their own layer under their own GitHub identity and explains it in the video.
 
 | Member | Name / reg. no. | Layer | Files | Key functions to be able to explain | Tests |

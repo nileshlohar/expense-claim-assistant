@@ -2,6 +2,8 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://expense-claim-assistant.streamlit.app/)
 
+**Demo video (Microsoft Stream, 19:37):** [watch the Phase I walkthrough](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05156_wilp_bits-pilani_ac_in/IQCsCk8Q0fVzRpb9d60uLtenAR9EujiRu4EIYj3xaZqSjpw?e=jddgQK&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
 Task-oriented conversational AI for **Assignment 1, Phase I** (Conversational AI, S1-26_AIMLCZG521, BITS Pilani WILP).
 Project: Appendix A #21 *Expense claim assistant* - **collect claim details, apply a sample expense policy, flag missing documentation.**
 
@@ -134,6 +136,7 @@ results/      metrics.json  metrics.md
 - [Architecture diagrams](docs/architecture.md) | [Use cases](docs/use_cases.md) | [Technology decisions](docs/tech_decisions.md)
 - [Test report](docs/test_report.md) | [Evaluation results](results/metrics.md) | [LLM vs rules](results/llm_vs_rules.md) | [Transcripts](docs/transcripts/index.md)
 - [Contribution matrix](docs/contribution_matrix.md)
+- [Demo video on Microsoft Stream](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05156_wilp_bits-pilani_ac_in/IQCsCk8Q0fVzRpb9d60uLtenAR9EujiRu4EIYj3xaZqSjpw?e=jddgQK&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) (19:37, four members)
 - UI screenshot: [docs/ui_screenshot.png](docs/ui_screenshot.png) | Prayogshala run (pytest 156 passed + CLI claim flow): [docs/prayogshala_screenshot.png](docs/prayogshala_screenshot.png)
 - [Report outline](docs/report_outline.md) | [Phase II proposal](docs/phase2_proposal.md)
 
