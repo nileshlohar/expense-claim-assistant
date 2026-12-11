@@ -151,7 +151,18 @@ Clips are self-contained: do not refer to "the previous speaker" or "the next sp
 
 **Design decision:** a deterministic frame-based dialogue manager (slots, stages, pending slot) instead of an LLM agent loop, so policy outcomes and retries are exact, testable and reproducible without a model.
 
-**Challenge:** pick the one you really faced and describe it in your own words. Candidates grounded in the code: deciding which item a correction applies to when there are several items ("actually it was 3,500" vs "attach receipt for the dinner", see `_resolve_attach_target`); telling a short answer to the pending question ("12000") apart from new information; stopping retry loops with the three-strikes hand-off. Say what failed, what you changed, and which test now guards it.
+**Challenge: attaching a receipt to the right item in a multi-item claim** (found by manual testing; code in `_resolve_attach_target`, tests in `tests/test_dialogue.py`).
+
+*What to show (about 30 seconds, after the test run, while the passing output is on screen):* open `manager.py` at `_resolve_attach_target`, then the test `test_attach_goes_to_the_complete_item_not_the_half_filled_active_one` and its helper `_two_items_second_incomplete`.
+
+*What to say:*
+> "My challenge was attaching a document when the claim has more than one item. In manual testing I entered one train ticket with no receipt, then said 'also another train ticket'. The bot was now in the middle of asking for the amount of item 2. Then I typed 'I meant to attach train.pdf to my earlier claim'. The obvious rule is to attach the file to the active item, the one the bot is currently asking about. That is the wrong item: it is the half-filled one, so the receipt would land on a claim that has no amount yet, while item 1 stays flagged as missing documentation."
+>
+> "I fixed it in `_resolve_attach_target`. An explicit item number always wins. Otherwise the file goes to the earliest item that is already complete but still has no receipt, and only if there is none does it fall back to the active item. I also made attaching the same file twice a no-op with a message that it is already attached, and submit refuses while any item is incomplete."
+>
+> "Each case has its own test: the file goes to the complete item, attaching the same file again changes nothing, an explicit 'item 1' moves it, a typo'd attach-and-submit is blocked by the incomplete item, and a new expense after submission is not mistaken for a receipt. All of them are in the tests that just passed."
+
+*If you run short on time:* keep the first paragraph and one sentence of the fix ("complete item first, active item last, explicit number always wins"), and name only the first test.
 
 ### 4.5 Clip 5: Amey (M3), backend, policy, retrieval, tools, storage, 3:15-4:15
 
